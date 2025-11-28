@@ -1,0 +1,39 @@
+-- DML: INSERÇÃO DE DADOS INICIAIS
+
+-- 1. CATEGORIA
+INSERT INTO CATEGORIA (NomeCategoria) VALUES
+('Vestidos'),
+('Calçados'),
+('Acessórios');
+
+-- 2. CLIENTE
+INSERT INTO CLIENTE (Nome, Email, CPF, DataNascimento, Telefone) VALUES
+('Mariana Silva', 'mariana.silva@exemplo.com', '111.111.111-11', '1995-05-15', '(11) 98765-4321'),
+('João Santos', 'joao.santos@exemplo.com', '222.222.222-22', '1988-11-20', '(21) 99876-5432'),
+('Ana Paula', 'ana.paula@exemplo.com', '333.333.333-33', '2000-01-01', '(31) 91234-5678');
+
+-- 3. PRODUTO (FK_CategoriaID: 1=Vestidos, 2=Calçados, 3=Acessórios)
+INSERT INTO PRODUTO (FK_CategoriaID, NomeProduto, Descricao, PrecoVenda, QuantidadeEstoque) VALUES
+(1, 'Vestido Florido Midi', 'Vestido leve, ideal para o verão.', 150.00, 50),
+(1, 'Vestido Longo Preto', 'Clássico para eventos noturnos.', 280.00, 20),
+(2, 'Scarpin Salto Fino', 'Sapato elegante em couro.', 180.00, 30),
+(3, 'Bolsa de Couro Marrom', 'Bolsa tiracolo média.', 95.00, 40);
+
+-- 4. ENDERECO (FK_ClienteID: 1=Mariana, 2=João, 3=Ana)
+INSERT INTO ENDERECO (FK_ClienteID, Logradouro, Numero, CEP, Cidade, Estado) VALUES
+(1, 'Rua das Flores', '100', '01000-000', 'São Paulo', 'SP'),
+(2, 'Av. Atlântica', '1500', '20000-000', 'Rio de Janeiro', 'RJ'),
+(1, 'Rua da Paz', '25', '02000-000', 'São Paulo', 'SP');
+
+-- 5. PEDIDO (FK_ClienteID: 1=Mariana, 2=João)
+INSERT INTO PEDIDO (FK_ClienteID, Status) VALUES
+(1, 'Concluído'),
+(2, 'Em Transporte'),
+(1, 'Processando');
+
+-- 6. ITEM_PEDIDO (Usa PedidoID e ProdutoID das inserções anteriores)
+INSERT INTO ITEM_PEDIDO (FK_PedidoID, FK_ProdutoID, Quantidade, PrecoUnitarioVenda) VALUES
+(1, 1, 1, 150.00), -- Mariana comprou 1 Vestido Florido
+(1, 4, 1, 95.00),  -- Mariana comprou 1 Bolsa
+(2, 3, 2, 180.00), -- João comprou 2 Scarpins
+(3, 2, 1, 280.00); -- Mariana comprou 1 Vestido Longo

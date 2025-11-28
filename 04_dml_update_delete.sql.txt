@@ -1,0 +1,36 @@
+-- DML: ATUALIZAÇÃO E EXCLUSÃO DE DADOS (COM CONDIÇÕES)
+
+-- *** COMANDOS UPDATE ***
+
+-- 1. UPDATE: Atualizar o status do Pedido 3 para 'Enviado'
+UPDATE PEDIDO
+SET Status = 'Enviado'
+WHERE PedidoID = 3;
+
+-- 2. UPDATE: Aplicar um aumento de 10% no preço de venda de todos os Vestidos (CategoriaID = 1)
+UPDATE PRODUTO
+SET PrecoVenda = PrecoVenda * 1.10
+WHERE FK_CategoriaID = 1;
+
+-- 3. UPDATE: Corrigir o telefone da cliente 'Mariana Silva' (ID 1)
+UPDATE CLIENTE
+SET Telefone = '(11) 90000-0000'
+WHERE ClienteID = 1;
+
+
+-- *** COMANDOS DELETE ***
+
+-- 1. DELETE: Excluir a cliente 'Ana Paula' (ID 3). 
+-- NOTA: Como ela não tem pedidos ativos (RESTRICT), a exclusão é segura.
+DELETE FROM CLIENTE
+WHERE ClienteID = 3;
+
+-- 2. DELETE: Remover a Categoria 'Acessórios' (ID 3), desde que não haja produtos ativos nela (RESTRICT).
+-- (Assumindo que todos os produtos com FK_CategoriaID = 3 foram vendidos ou movidos para outra categoria)
+DELETE FROM CATEGORIA
+WHERE CategoriaID = 3;
+
+-- 3. DELETE: Excluir o Pedido 2, pois pode ter sido cancelado. 
+-- NOTA: O 'ON DELETE CASCADE' na tabela ITEM_PEDIDO garante que os itens associados a este pedido também serão removidos.
+DELETE FROM PEDIDO
+WHERE PedidoID = 2;

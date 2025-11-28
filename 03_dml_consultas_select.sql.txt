@@ -1,0 +1,45 @@
+-- DML: CONSULTAS AVANÇADAS
+
+-- 1. Consulta com JOIN: Listar o nome do cliente, o ID do pedido e o status (JOIN)
+SELECT
+    C.Nome AS NomeCliente,
+    P.PedidoID,
+    P.DataPedido,
+    P.Status
+FROM CLIENTE C
+JOIN PEDIDO P ON C.ClienteID = P.FK_ClienteID
+ORDER BY P.DataPedido DESC;
+
+-- 2. Consulta com WHERE e ORDER BY: Produtos com estoque baixo (abaixo de 30 unidades)
+SELECT
+    NomeProduto,
+    QuantidadeEstoque
+FROM PRODUTO
+WHERE QuantidadeEstoque < 30
+ORDER BY QuantidadeEstoque ASC;
+
+-- 3. Consulta com JOIN e Agregação (SUM): Total vendido por produto
+SELECT
+    P.NomeProduto,
+    SUM(IP.Quantidade * IP.PrecoUnitarioVenda) AS TotalVendido
+FROM PRODUTO P
+JOIN ITEM_PEDIDO IP ON P.ProdutoID = IP.FK_ProdutoID
+GROUP BY P.NomeProduto
+ORDER BY TotalVendido DESC;
+
+-- 4. Consulta com JOIN e WHERE: Detalhes dos itens do Pedido de ID 1
+SELECT
+    P.NomeProduto,
+    IP.Quantidade,
+    IP.PrecoUnitarioVenda
+FROM ITEM_PEDIDO IP
+JOIN PRODUTO P ON IP.FK_ProdutoID = P.ProdutoID
+WHERE IP.FK_PedidoID = 1;
+
+-- 5. Consulta com LIMIT: Listar os 2 endereços mais antigos cadastrados
+SELECT
+    Logradouro,
+    Cidade
+FROM ENDERECO
+ORDER BY EnderecoID ASC
+LIMIT 2;
